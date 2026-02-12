@@ -17,24 +17,35 @@
 }
 
 html,
-body {
-  margin: 0;
-  padding: 0;
+body,
+#root {
   width: 100%;
   height: 100%;
+  margin: 0;
+  padding: 0;
 }
 
 body {
   font-family: var(--font-body);
   background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #fad0c4 100%);
   color: var(--color-text);
-  min-height: 100vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
   overflow-x: hidden;
   position: relative;
   text-align: center;
+}
+
+#root {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  /* Fallback */
+  min-height: 100dvh;
+  /* Mobile viewport fix */
+  padding: 1rem;
+  /* Safe area padding to prevent edge touching */
+  overflow-y: auto;
+  /* Allow scrolling if content is too tall */
 }
 
 /* Subtle animated background gradient overlay */
